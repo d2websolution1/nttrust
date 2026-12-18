@@ -22,7 +22,7 @@ export default function Lightbox({ item, onClose }) {
       aria-label={item.title}
     >
       <div
-        className="relative max-w-4xl w-full rounded-2xl bg-[#071a3f] border border-white/15 overflow-hidden shadow-2xl animate-modalPopIn"
+        className="relative max-w-4xl w-full rounded-2xl bg-[#0D2117] border border-white/15 overflow-hidden shadow-2xl animate-modalPopIn"
         onClick={(e) => e.stopPropagation()}
       >
         <button

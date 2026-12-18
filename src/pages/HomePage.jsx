@@ -75,17 +75,17 @@ export default function HomePage() {
                 {ORG_INFO.aboutSummary}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center gap-4">
+              <div className="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
                 <Link
                   to="/donate"
-                  className="inline-flex items-center gap-2 rounded-xl bg-forest px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-forest-dark hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-forest-dark hover:-translate-y-0.5"
                 >
                   <Heart className="h-4 w-4 fill-current" />
                   Donate via UPI
                 </Link>
                 <Link
                   to="/volunteer"
-                  className="inline-flex items-center gap-2 rounded-xl border-2 border-navy bg-white px-6 py-3 text-sm sm:text-base font-bold text-navy-dark transition-all duration-200 hover:bg-soft-green hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy bg-white px-6 py-3 text-sm sm:text-base font-bold text-navy-dark transition-all duration-200 hover:bg-soft-green hover:-translate-y-0.5"
                 >
                   <Users className="h-4 w-4" />
                   Volunteer With Us
@@ -149,7 +149,7 @@ export default function HomePage() {
       {/* 2. CREDENTIALS STRIP */}
       <section className="bg-soft-green border-b border-muted-green py-5">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {CREDENTIALS.map((cred) => (
               <div key={cred.label} className="flex items-center gap-3">
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-forest border border-muted-green shadow-2xs">
@@ -224,9 +224,9 @@ export default function HomePage() {
       </section>
 
       {/* 4. IMPACT STATS COUNTER STRIP */}
-      <section className="bg-[#071a3f] text-white py-14 sm:py-16">
+      <section className="bg-[#0B1E15] text-white py-12 sm:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 gap-8 lg:grid-cols-4 text-center">
+          <div className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4 text-center">
             {IMPACT_STATS.map((stat) => (
               <div key={stat.label} className="space-y-1.5">
                 <p className="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-mustard-light">

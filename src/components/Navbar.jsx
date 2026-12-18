@@ -43,11 +43,11 @@ export default function Navbar() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 sm:h-18 items-center justify-between gap-4">
           {/* Brand Logo */}
-          <Link to="/" className="flex items-center group shrink-0">
+          <Link to="/" className="flex items-center group shrink-0 min-w-0">
             <img
               src="/images/nttrust-logo.png"
               alt={`${ORG_INFO.name} — Together for a Better Tomorrow`}
-              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+              className="h-9 sm:h-11 md:h-12 w-auto max-w-[190px] sm:max-w-none object-contain transition-transform duration-300 group-hover:scale-[1.02]"
             />
           </Link>
 

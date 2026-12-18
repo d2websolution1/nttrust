@@ -4,7 +4,7 @@ import { ORG_INFO } from '../data/nttrustData';
 
 export default function Footer() {
   return (
-    <footer className="bg-[#04112b] text-white border-t border-[#10295c]">
+    <footer className="bg-[#06120C] text-white border-t border-[#112A1E]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Column */}
@@ -22,7 +22,7 @@ export default function Footer() {
             <p className="text-sm text-white/75 leading-relaxed max-w-sm">
               {ORG_INFO.aboutSummary}
             </p>
-            <div className="inline-flex items-center gap-2 rounded-full bg-[#071a3f] border border-[#153573] px-3.5 py-1.5 text-xs font-semibold text-mustard-light">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#0D2117] border border-[#1E3F2D] px-3.5 py-1.5 text-xs font-semibold text-mustard-light">
               <ShieldCheck className="h-4 w-4 text-navy-light" />
               12A & 80G Tax Exempt • CSR-1 Compliant
             </div>
@@ -96,7 +96,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Legal Bar */}
-      <div className="border-t border-[#10295c] bg-[#030c20]">
+      <div className="border-t border-[#112A1E] bg-[#040D09]">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/60">
           <p>© {new Date().getFullYear()} {ORG_INFO.name} ({ORG_INFO.legalName}). All rights reserved.</p>
           <div className="flex items-center gap-4">

@@ -51,7 +51,7 @@ export default function DonatePage() {
                 <h2 className="font-heading text-xl font-bold text-text-primary">
                   Choose an Impact Tier
                 </h2>
-                <div className="grid grid-cols-3 gap-2.5 my-5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 my-5">
                   {[500, 1100, 2500, 5000, 11000, 21000].map((amt) => (
                     <button
                       key={amt}
@@ -69,11 +69,11 @@ export default function DonatePage() {
                 </div>
 
                 <div className="rounded-xl bg-white p-4 border border-border flex items-center justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <p className="text-[11px] font-bold uppercase tracking-wider text-text-secondary">
                       Official UPI ID
                     </p>
-                    <p className="font-heading text-sm font-bold text-text-primary">
+                    <p className="font-heading text-sm font-bold text-text-primary break-all">
                       {ORG_INFO.bankDetails.upiId}
                     </p>
                   </div>
@@ -148,7 +148,7 @@ export default function DonatePage() {
             </div>
 
             {/* 3. Tax Benefits Card */}
-            <div className="rounded-2xl bg-[#071a3f] text-white p-7 flex flex-col justify-between">
+            <div className="rounded-2xl bg-[#0B1E15] text-white p-7 flex flex-col justify-between">
               <div>
                 <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-navy/30 text-mustard-light mb-4">
                   <ShieldCheck className="h-6 w-6" />

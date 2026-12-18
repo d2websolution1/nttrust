@@ -36,7 +36,7 @@ const IMPACT_MILESTONES = [
 export default function ImpactPage() {
   return (
     <main id="main-content">
-      <section className="bg-[#071a3f] text-white py-16 sm:py-20">
+      <section className="bg-[#0B1E15] text-white py-14 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <span className="text-xs font-bold uppercase tracking-widest text-mustard block mb-2">
             Measurable Change Since 2020
@@ -46,7 +46,7 @@ export default function ImpactPage() {
           </h1>
           <div className="mt-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
             {IMPACT_STATS.map((s) => (
-              <div key={s.label} className="rounded-2xl bg-[#0c2557] border border-white/10 p-6">
+              <div key={s.label} className="rounded-2xl bg-[#112A1E] border border-white/10 p-5 sm:p-6">
                 <p className="font-heading text-3xl sm:text-4xl font-extrabold text-mustard-light">
                   <AnimatedCounter target={s.value} suffix={s.suffix} />
                 </p>
