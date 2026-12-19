@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Heart,
@@ -16,6 +16,8 @@ import {
   Sparkles,
   MapPin,
   ZoomIn,
+  ChevronLeft,
+  ChevronRight,
 } from 'lucide-react';
 import AnimatedCounter from '../components/AnimatedCounter';
 import Lightbox from '../components/Lightbox';
@@ -37,9 +39,89 @@ const ICON_MAP = {
   Users,
 };
 
+const HERO_SLIDES = [
+  {
+    id: 'education',
+    badge: 'Flagship Initiative • Transforming Lives Since 2020',
+    title: 'Empowering Lives Through Dignity, Education & Care',
+    subtitle:
+      'Free primary schooling, 200+ smart digital classrooms, and evening learning centers helping 5,000+ underprivileged children build a brighter tomorrow.',
+    image: '/images/hero-education.jpg',
+    serviceLink: '/services/education',
+    serviceLabel: 'Explore Education Program',
+  },
+  {
+    id: 'women-empowerment',
+    badge: 'Livelihood & Dignity • 1,00,000+ Sanitary Pads',
+    title: 'Fostering Self-Reliance & Menstrual Health for Women',
+    subtitle:
+      '100+ annual menstrual health camps, vocational tailoring hubs, and e-commerce pathways equipping women for financial independence.',
+    image: '/images/women-empowerment.jpg',
+    serviceLink: '/services/women-empowerment',
+    serviceLabel: 'Explore Women Empowerment',
+  },
+  {
+    id: 'food-security',
+    badge: 'Nutrition & Care • Weekly Community Kitchens',
+    title: 'Nourishing Futures With Weekly Meals & Ration Drives',
+    subtitle:
+      'Serving hot, freshly prepared nutritious meals, monthly dry ration kits, and baby nutrition packs to vulnerable families across Ghaziabad & NCR.',
+    image: '/images/food-drive.jpg',
+    serviceLink: '/services/food-security',
+    serviceLabel: 'Explore Food Security Drive',
+  },
+  {
+    id: 'green-warriors',
+    badge: 'Green Warriors • 120 Solar Schools & 500+ Rainwater Units',
+    title: 'Building Climate-Resilient Schools & Green Communities',
+    subtitle:
+      'Recycling 25 metric tons monthly, planting thousands of native saplings, and engaging 1M+ students in environmental action.',
+    image: '/images/green-warriors.jpg',
+    serviceLink: '/services/green-warriors',
+    serviceLabel: 'Explore Green Warriors',
+  },
+  {
+    id: 'healthcare',
+    badge: 'Public Health • Free Medical & Hygiene Camps',
+    title: 'Bringing Accessible Healthcare to Every Neighborhood',
+    subtitle:
+      'Doctor-led health checkup camps, essential OTC medicine kits, and life-saving CPR & first-aid workshops for underserved families.',
+    image: '/images/healthcare-camp.jpg',
+    serviceLink: '/services/healthcare',
+    serviceLabel: 'Explore Healthcare Camps',
+  },
+];
+
+const MARQUEE_ITEMS = [
+  '12A & 80G Tax Exempt',
+  'CSR-1 Compliant NGO',
+  '5,000+ Students Funded',
+  '1,00,000+ Sanitary Pads Distributed',
+  '200+ Smart Digital Classrooms',
+  '120 Solar-Powered Schools',
+  'Weekly Nutritious Meal Drives',
+  'Ghaziabad & Delhi NCR',
+];
+
 export default function HomePage() {
   const [activeCategory, setActiveCategory] = useState('All');
   const [lightboxItem, setLightboxItem] = useState(null);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  const nextSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+  }, []);
+
+  const prevSlide = useCallback(() => {
+    setCurrentSlide((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(nextSlide, 5000);
+    return () => clearInterval(timer);
+  }, [isPaused, nextSlide]);
 
   const categories = ['All', ...new Set(GALLERY_ITEMS.map((g) => g.category))];
   const filteredGallery =
@@ -47,104 +129,183 @@ export default function HomePage() {
       ? GALLERY_ITEMS
       : GALLERY_ITEMS.filter((g) => g.category === activeCategory);
 
+  const slide = HERO_SLIDES[currentSlide];
+
   return (
     <main id="main-content">
-      {/* 1. HERO SECTION */}
+      {/* 1. FULL-VIEWPORT AUTO-SCROLLING HERO BANNER SLIDER */}
       <section
-        className="relative overflow-hidden bg-cream text-text-primary pt-8 pb-14 sm:pt-12 sm:pb-16 lg:pt-14 lg:pb-20 border-b border-border"
+        className="relative min-h-[78vh] sm:min-h-[84vh] flex items-center overflow-hidden bg-[#06120C] text-white"
         aria-labelledby="hero-heading"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
       >
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-10">
-            {/* Left 7 Cols */}
-            <div className="lg:col-span-7 animate-slideUp">
-              <span className="inline-flex items-center gap-2 rounded-full bg-soft-green border border-muted-green px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider text-forest-dark mb-5">
+        {/* Background Slides with Smooth Crossfade & Ken Burns Zoom */}
+        {HERO_SLIDES.map((s, idx) => (
+          <div
+            key={s.id}
+            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
+              idx === currentSlide ? 'opacity-100 z-0' : 'opacity-0 -z-10'
+            }`}
+          >
+            <img
+              src={s.image}
+              alt={s.title}
+              className={`h-full w-full object-cover transition-transform duration-[6000ms] ease-out ${
+                idx === currentSlide ? 'scale-105' : 'scale-100'
+              }`}
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-[#06120C]/92 via-[#06120C]/75 to-[#06120C]/35" />
+          </div>
+        ))}
+
+        {/* Hero Foreground Content */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            {/* Left 8 Cols - Animated Banner Text */}
+            <div key={slide.id} className="lg:col-span-8 animate-slideUp">
+              <span className="inline-flex items-center gap-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-mustard-light mb-5">
                 <Sparkles className="h-3.5 w-3.5 text-mustard" />
-                Join Our Grassroots Movement • {ORG_INFO.since}
+                {slide.badge}
               </span>
 
               <h1
                 id="hero-heading"
-                className="font-heading text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-text-primary leading-[1.15]"
+                className="font-heading text-3xl sm:text-5xl lg:text-[3.4rem] font-extrabold tracking-tight text-white leading-[1.12] max-w-3xl"
               >
-                Empowering Lives Through{' '}
-                <span className="text-forest">Dignity, Education &amp; Care</span>
+                {slide.title}
               </h1>
 
-              <p className="mt-5 text-base sm:text-lg text-text-secondary max-w-2xl leading-relaxed">
-                {ORG_INFO.aboutSummary}
+              <p className="mt-5 text-base sm:text-lg text-white/85 max-w-2xl leading-relaxed">
+                {slide.subtitle}
               </p>
 
-              <div className="mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-4">
+              <div className="mt-8 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3.5">
                 <Link
                   to="/donate"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-forest px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-sm transition-all duration-200 hover:bg-forest-dark hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-mustard px-6 py-3.5 text-sm sm:text-base font-extrabold text-text-primary shadow-lg transition-all duration-200 hover:bg-mustard-light hover:-translate-y-0.5"
                 >
                   <Heart className="h-4 w-4 fill-current" />
                   Donate via UPI
                 </Link>
                 <Link
                   to="/volunteer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-navy bg-white px-6 py-3 text-sm sm:text-base font-bold text-navy-dark transition-all duration-200 hover:bg-soft-green hover:-translate-y-0.5"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/40 bg-white/10 backdrop-blur-xs px-6 py-3 text-sm sm:text-base font-bold text-white transition-all duration-200 hover:bg-white/20 hover:-translate-y-0.5"
                 >
                   <Users className="h-4 w-4" />
                   Volunteer With Us
                 </Link>
+                <Link
+                  to={slide.serviceLink}
+                  className="inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-3 text-sm font-bold text-mustard-light hover:text-white transition-colors"
+                >
+                  {slide.serviceLabel} <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
 
               {/* Trust Badges Row */}
-              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2.5 text-xs sm:text-sm font-semibold text-text-secondary">
+              <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm font-semibold text-white/80">
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-forest" />
+                  <ShieldCheck className="h-4 w-4 text-mustard-light" />
                   12A &amp; 80G Certified
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-forest" />
+                  <ShieldCheck className="h-4 w-4 text-mustard-light" />
                   CSR-1 Registered
                 </span>
                 <span className="inline-flex items-center gap-1.5">
-                  <MapPin className="h-4 w-4 text-terracotta" />
+                  <MapPin className="h-4 w-4 text-mustard-light" />
                   {ORG_INFO.location}
                 </span>
               </div>
             </div>
 
-            {/* Right 5 Cols - Editorial Photo Card */}
-            <div className="lg:col-span-5 animate-fadeIn">
-              <div className="relative rounded-3xl bg-white p-3 shadow-lg border border-border">
-                <div className="relative overflow-hidden rounded-2xl aspect-[4/3] group">
-                  <img
-                    src="/images/hero-education.jpg"
-                    alt="Nttrust free primary education classroom"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/15 to-transparent" />
-                  <div className="absolute bottom-4 left-4 right-4 text-white">
-                    <span className="inline-block rounded-full bg-mustard px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider text-text-primary mb-1.5">
-                      Flagship Initiative
-                    </span>
-                    <p className="font-heading text-base sm:text-lg font-bold leading-snug">
-                      Free Schooling &amp; Smart Classrooms for 150+ Children
-                    </p>
+            {/* Right 4 Cols - Floating Glass Impact Summary Card */}
+            <div className="hidden lg:block lg:col-span-4 animate-fadeIn">
+              <div className="rounded-3xl bg-white/10 backdrop-blur-md border border-white/20 p-6 shadow-2xl space-y-4">
+                <span className="text-[11px] font-bold uppercase tracking-widest text-mustard-light">
+                  Live Grassroots Impact
+                </span>
+                <h2 className="font-heading text-xl font-extrabold text-white">
+                  {ORG_INFO.name} — {ORG_INFO.tagline}
+                </h2>
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <div className="rounded-2xl bg-[#0B1E15]/80 p-4 border border-white/10">
+                    <p className="font-heading text-2xl font-extrabold text-mustard-light">5,000+</p>
+                    <p className="text-xs text-white/75 mt-0.5">Students Funded</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#0B1E15]/80 p-4 border border-white/10">
+                    <p className="font-heading text-2xl font-extrabold text-mustard-light">1 Lakh+</p>
+                    <p className="text-xs text-white/75 mt-0.5">Pads Shared</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#0B1E15]/80 p-4 border border-white/10">
+                    <p className="font-heading text-2xl font-extrabold text-mustard-light">200+</p>
+                    <p className="text-xs text-white/75 mt-0.5">Smart Classrooms</p>
+                  </div>
+                  <div className="rounded-2xl bg-[#0B1E15]/80 p-4 border border-white/10">
+                    <p className="font-heading text-2xl font-extrabold text-mustard-light">120</p>
+                    <p className="text-xs text-white/75 mt-0.5">Solar Schools</p>
                   </div>
                 </div>
-
-                {/* Mini Stat Bar Inside Card */}
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  <div className="rounded-xl bg-soft-green px-4 py-3 border border-muted-green">
-                    <p className="font-heading text-lg font-extrabold text-forest-dark">5,000+</p>
-                    <p className="text-xs font-semibold text-text-secondary">Students Funded</p>
-                  </div>
-                  <div className="rounded-xl bg-cream px-4 py-3 border border-border">
-                    <p className="font-heading text-lg font-extrabold text-terracotta">1 Lakh+</p>
-                    <p className="text-xs font-semibold text-text-secondary">Sanitary Pads Shared</p>
-                  </div>
-                </div>
+                <Link
+                  to="/impact"
+                  className="flex items-center justify-between rounded-xl bg-white/10 px-4 py-3 text-xs font-bold text-white hover:bg-white/20 transition-colors"
+                >
+                  <span>View Full Impact Report</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
               </div>
             </div>
           </div>
         </div>
+
+        {/* Slider Prev / Next Controls */}
+        <button
+          type="button"
+          onClick={prevSlide}
+          aria-label="Previous hero banner"
+          className="hidden sm:flex absolute left-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-sm hover:bg-forest transition-colors"
+        >
+          <ChevronLeft className="h-5 w-5" />
+        </button>
+        <button
+          type="button"
+          onClick={nextSlide}
+          aria-label="Next hero banner"
+          className="hidden sm:flex absolute right-4 top-1/2 -translate-y-1/2 z-20 h-11 w-11 items-center justify-center rounded-full bg-black/40 border border-white/20 text-white backdrop-blur-sm hover:bg-forest transition-colors"
+        >
+          <ChevronRight className="h-5 w-5" />
+        </button>
+
+        {/* Bottom Slide Dots */}
+        <div className="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          {HERO_SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              onClick={() => setCurrentSlide(idx)}
+              aria-label={`Go to slide ${idx + 1}: ${s.title}`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${
+                idx === currentSlide
+                  ? 'w-8 bg-mustard'
+                  : 'w-2.5 bg-white/45 hover:bg-white/80'
+              }`}
+            />
+          ))}
+        </div>
       </section>
+
+      {/* AUTO-SCROLLING MARQUEE TICKER */}
+      <div className="bg-forest-dark text-white py-3 overflow-hidden border-y border-white/10">
+        <div className="animate-marquee items-center gap-8 text-xs sm:text-sm font-bold uppercase tracking-wider">
+          {[...MARQUEE_ITEMS, ...MARQUEE_ITEMS].map((item, i) => (
+            <span key={`${item}-${i}`} className="inline-flex items-center gap-3 whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-mustard" />
+              {item}
+            </span>
+          ))}
+        </div>
+      </div>
 
       {/* 2. CREDENTIALS STRIP */}
       <section className="bg-soft-green border-b border-muted-green py-5">
