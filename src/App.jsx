@@ -11,6 +11,12 @@ import TeamPage from './pages/TeamPage';
 import VolunteerPage from './pages/VolunteerPage';
 import DonatePage from './pages/DonatePage';
 import ContactPage from './pages/ContactPage';
+import EducationPage from './pages/services/EducationPage';
+import WomenEmpowermentPage from './pages/services/WomenEmpowermentPage';
+import HealthcarePage from './pages/services/HealthcarePage';
+import FoodSecurityPage from './pages/services/FoodSecurityPage';
+import GreenWarriorsPage from './pages/services/GreenWarriorsPage';
+import CommunityWelfarePage from './pages/services/CommunityWelfarePage';
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation();
@@ -40,6 +46,12 @@ export default function App() {
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
             <Route path="/programs" element={<ProgramsPage />} />
+            <Route path="/services/education" element={<EducationPage />} />
+            <Route path="/services/women-empowerment" element={<WomenEmpowermentPage />} />
+            <Route path="/services/healthcare" element={<HealthcarePage />} />
+            <Route path="/services/food-security" element={<FoodSecurityPage />} />
+            <Route path="/services/green-warriors" element={<GreenWarriorsPage />} />
+            <Route path="/services/community-welfare" element={<CommunityWelfarePage />} />
             <Route path="/impact" element={<ImpactPage />} />
             <Route path="/team" element={<TeamPage />} />
             <Route path="/volunteer" element={<VolunteerPage />} />

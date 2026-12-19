@@ -46,14 +46,15 @@ export default function Footer() {
           {/* Initiatives Column */}
           <div className="lg:col-span-3">
             <h3 className="text-xs font-bold uppercase tracking-widest text-mustard mb-4">
-              Initiatives
+              Services &amp; Initiatives
             </h3>
             <ul className="space-y-2.5 text-sm text-white/75">
-              <li><Link to="/programs#education" className="hover:text-white transition-colors">Free Schooling & Smart Classrooms</Link></li>
-              <li><Link to="/programs#women-empowerment" className="hover:text-white transition-colors">Menstrual Health & Women Skills</Link></li>
-              <li><Link to="/programs#healthcare" className="hover:text-white transition-colors">Community Health Camps</Link></li>
-              <li><Link to="/programs#food-security" className="hover:text-white transition-colors">Food Security & Nutrition</Link></li>
-              <li><Link to="/programs#green-warriors" className="hover:text-white transition-colors">Green Warriors & Solar Schools</Link></li>
+              <li><Link to="/services/education" className="hover:text-white transition-colors">Free Schooling &amp; Smart Classrooms</Link></li>
+              <li><Link to="/services/women-empowerment" className="hover:text-white transition-colors">Menstrual Health &amp; Women Skills</Link></li>
+              <li><Link to="/services/healthcare" className="hover:text-white transition-colors">Community Health Camps</Link></li>
+              <li><Link to="/services/food-security" className="hover:text-white transition-colors">Food Security &amp; Nutrition</Link></li>
+              <li><Link to="/services/green-warriors" className="hover:text-white transition-colors">Green Warriors &amp; Solar Schools</Link></li>
+              <li><Link to="/services/community-welfare" className="hover:text-white transition-colors">Goods &amp; Animal Welfare</Link></li>
             </ul>
           </div>
 

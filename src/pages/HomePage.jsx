@@ -308,7 +308,7 @@ export default function HomePage() {
                         {prog.location}
                       </span>
                       <Link
-                        to={`/programs#${prog.id}`}
+                        to={`/services/${prog.id}`}
                         className="inline-flex items-center gap-1 text-sm font-bold text-forest group-hover:text-terracotta transition-colors"
                       >
                         Explore <ArrowRight className="h-4 w-4" />

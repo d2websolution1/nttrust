@@ -65,16 +65,16 @@ export default function ProgramsPage() {
 
                 <div className="pt-2 flex flex-wrap gap-3">
                   <Link
-                    to="/donate"
+                    to={`/services/${prog.id}`}
                     className="inline-flex items-center gap-2 rounded-xl bg-forest px-5 py-2.5 text-sm font-bold text-white hover:bg-forest-dark transition-colors"
                   >
-                    Sponsor This Program <ArrowRight className="h-4 w-4" />
+                    View Full Service Page <ArrowRight className="h-4 w-4" />
                   </Link>
                   <Link
-                    to="/volunteer"
+                    to="/donate"
                     className="inline-flex items-center gap-2 rounded-xl border border-border bg-white px-5 py-2.5 text-sm font-bold text-text-primary hover:bg-cream-dark transition-colors"
                   >
-                    Volunteer
+                    Donate
                   </Link>
                 </div>
               </div>
