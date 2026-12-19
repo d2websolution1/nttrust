@@ -42,6 +42,42 @@ export default function TeamPage() {
             ))}
           </div>
 
+          {/* Volunteer Leadership Culture */}
+          <div className="mt-14 pt-12 border-t border-border">
+            <div className="max-w-2xl mb-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+                Our Work Culture
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+                How Volunteers Grow Into Community Leaders
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+              {[
+                {
+                  title: 'Field Ownership',
+                  desc: 'Every volunteer and intern takes direct ownership of classroom mentoring, camp logistics, or awareness drives.',
+                },
+                {
+                  title: 'Skill Matrix & Mentorship',
+                  desc: 'Regular workshops and feedback from senior coordinators help youth build real-world leadership skills.',
+                },
+                {
+                  title: 'Recognition & LOR',
+                  desc: 'Dedicated contributors receive performance-based certificates, welcome kits, and Letters of Recommendation.',
+                },
+              ].map((item) => (
+                <div key={item.title} className="rounded-2xl bg-cream p-6 border border-border">
+                  <h3 className="font-heading text-lg font-bold text-forest-dark mb-2">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-text-secondary leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           <div className="mt-12 rounded-3xl bg-soft-green border border-muted-green p-8 flex flex-col md:flex-row items-center justify-between gap-6">
             <div>
               <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">

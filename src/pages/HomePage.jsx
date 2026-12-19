@@ -469,7 +469,97 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 8. COLLEGE PARTNERS STRIP */}
+      {/* 8. COMMUNITY VOICES / STORIES OF CHANGE */}
+      <section className="bg-white py-16 sm:py-20 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-12">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              Community Voices
+            </span>
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-text-primary">
+              Stories of Hope &amp; Grassroots Transformation
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+            {[
+              {
+                quote:
+                  'My daughter now attends Nttrust’s free primary classes every day with proper books and uniform. She dreams of becoming a teacher.',
+                name: 'Sunita Devi',
+                role: 'Parent, Nandgram Community Center',
+              },
+              {
+                quote:
+                  'Through the vocational tailoring hub, I learned garment stitching and now earn a steady income from home to support my family.',
+                name: 'Rekha Sharma',
+                role: 'Women Empowerment Beneficiary',
+              },
+              {
+                quote:
+                  'Interning with Nttrust gave me real field experience—from teaching in slum classrooms to organizing Green Warriors plantation drives.',
+                name: 'Aman Verma',
+                role: 'College Intern, Amity University',
+              },
+            ].map((story) => (
+              <div
+                key={story.name}
+                className="rounded-2xl bg-cream p-6 sm:p-7 border border-border flex flex-col justify-between hover:shadow-md transition-shadow"
+              >
+                <p className="text-sm sm:text-base text-text-primary leading-relaxed italic">
+                  &ldquo;{story.quote}&rdquo;
+                </p>
+                <div className="mt-5 pt-4 border-t border-border">
+                  <p className="font-heading text-sm font-bold text-forest-dark">{story.name}</p>
+                  <p className="text-xs text-text-secondary">{story.role}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 9. DONOR & VOLUNTEER QUICK FAQ */}
+      <section className="bg-cream py-14 sm:py-18 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              Common Questions
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+              Transparency &amp; How You Can Help
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            {[
+              {
+                q: 'Are donations to Nttrust eligible for 80G tax exemption?',
+                a: 'Yes. Nttrust holds valid 12A and 80G registrations. Donors receive official tax-exemption receipts on request.',
+              },
+              {
+                q: 'Can college students join as interns or weekend volunteers?',
+                a: 'Absolutely. Students from Amity, Sunder Deep, IME, ITS, LR College, and other institutions receive certificates and Letters of Recommendation.',
+              },
+              {
+                q: 'Can we donate clothes, books, or dry rations instead of money?',
+                a: 'Yes! Visit our Donate page to see accepted material items including notebooks, seasonal clothes, dry rations, and medical kits.',
+              },
+              {
+                q: 'How can corporates partner for CSR projects?',
+                a: 'We are CSR-1 compliant and collaborate on smart classrooms, solar schools, rainwater harvesting, and menstrual health camps.',
+              },
+            ].map((faq) => (
+              <div key={faq.q} className="rounded-2xl bg-white p-6 border border-border">
+                <h3 className="font-heading text-base font-bold text-text-primary mb-2">{faq.q}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">{faq.a}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 10. COLLEGE PARTNERS STRIP */}
       <section className="bg-soft-green border-y border-muted-green py-10">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
           <p className="text-xs font-bold uppercase tracking-widest text-forest-dark mb-5">

@@ -82,6 +82,60 @@ export default function ProgramsPage() {
           ))}
         </div>
       </section>
+
+      {/* Holistic 4-Pillar Approach */}
+      <section className="bg-cream py-14 sm:py-18 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              Integrated Model
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+              Why Our Programs Work Together
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: '1. Educate', desc: 'Free schooling & digital classrooms build foundational confidence.' },
+              { title: '2. Nourish', desc: 'Weekly meal drives ensure children learn without hunger.' },
+              { title: '3. Empower', desc: 'Women’s vocational skills & menstrual health uplift entire households.' },
+              { title: '4. Sustain', desc: 'Solar schools & plantation drives protect the community’s future.' },
+            ].map((p) => (
+              <div key={p.title} className="rounded-2xl bg-white p-6 border border-border">
+                <h3 className="font-heading text-lg font-bold text-forest-dark mb-2">{p.title}</h3>
+                <p className="text-sm text-text-secondary">{p.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* CSR Partnership Banner */}
+      <section className="bg-navy py-12 sm:py-16 text-white text-center">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <h2 className="font-heading text-2xl sm:text-3xl font-extrabold">
+            Partner With Nttrust for CSR &amp; Institutional Drives
+          </h2>
+          <p className="mt-3 text-sm sm:text-base text-white/85 max-w-2xl mx-auto">
+            We are CSR-1, 12A, and 80G compliant. Collaborate with us to sponsor smart classrooms,
+            health camps, or green school infrastructure.
+          </p>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <Link
+              to="/contact"
+              className="rounded-xl bg-mustard px-6 py-3 text-sm font-extrabold text-text-primary hover:bg-mustard-light transition-colors"
+            >
+              Discuss CSR Partnership
+            </Link>
+            <Link
+              to="/donate"
+              className="rounded-xl border-2 border-white/40 bg-white/10 px-6 py-3 text-sm font-bold text-white hover:bg-white/20 transition-colors"
+            >
+              Donate Now
+            </Link>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

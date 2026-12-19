@@ -193,6 +193,57 @@ export default function ServicePageTemplate({ service }) {
               ))}
             </div>
           </div>
+
+          {/* Field Accountability & Quick FAQs */}
+          <div className="mt-16 pt-12 border-t border-border grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-5 rounded-3xl bg-[#0B1E15] text-white p-7 sm:p-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-mustard block mb-2">
+                100% Grassroots Accountability
+              </span>
+              <h3 className="font-heading text-2xl font-extrabold mb-3">
+                Transparent Impact Reporting
+              </h3>
+              <p className="text-sm text-white/80 leading-relaxed mb-5">
+                Every rupee and material donation for <strong>{service.shortTitle}</strong> is
+                tracked by our field coordinators and eligible for 80G tax exemption.
+              </p>
+              <Link
+                to="/impact"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-mustard-light hover:underline"
+              >
+                View Full Impact Metrics <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+
+            <div className="lg:col-span-7 space-y-4">
+              <h3 className="font-heading text-xl font-extrabold text-text-primary">
+                Frequently Asked Questions
+              </h3>
+              {[
+                {
+                  q: `How can I directly contribute to ${service.shortTitle}?`,
+                  a: 'You can sponsor via UPI/Bank Transfer on our Donate page, donate in-kind supplies, or join our field drives as a volunteer.',
+                },
+                {
+                  q: 'Will I receive an 80G tax-exemption receipt for sponsoring this program?',
+                  a: 'Yes! Nttrust is 12A and 80G certified. Share your transaction details on htstrust@gmail.com to receive your official certificate.',
+                },
+                {
+                  q: 'Can college students or corporate teams volunteer for this initiative?',
+                  a: 'Yes, we organize weekday and weekend field sessions for individual volunteers, college interns, and corporate CSR groups.',
+                },
+              ].map((faq) => (
+                <div key={faq.q} className="rounded-2xl bg-cream p-5 border border-border">
+                  <p className="font-heading text-sm sm:text-base font-bold text-text-primary">
+                    {faq.q}
+                  </p>
+                  <p className="text-xs sm:text-sm text-text-secondary mt-1.5 leading-relaxed">
+                    {faq.a}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

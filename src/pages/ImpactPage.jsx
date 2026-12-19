@@ -81,6 +81,69 @@ export default function ImpactPage() {
             ))}
           </div>
 
+          {/* Fund Utilization & Transparency Breakdown */}
+          <div className="mt-14 rounded-3xl bg-white p-7 sm:p-10 border border-border shadow-xs">
+            <div className="max-w-2xl mb-7">
+              <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+                Financial Accountability
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+                How Every Contribution Is Utilized
+              </h2>
+            </div>
+
+            <div className="space-y-5">
+              {[
+                {
+                  label: 'Direct Community Programs (Education, Health, Food, Environment)',
+                  pct: '84%',
+                  width: 'w-[84%]',
+                  color: 'bg-forest',
+                },
+                {
+                  label: 'Field Logistics, Educator Training & Volunteer Kits',
+                  pct: '11%',
+                  width: 'w-[11%]',
+                  color: 'bg-mustard',
+                },
+                {
+                  label: 'Governance, 12A/80G Compliance & Administration',
+                  pct: '5%',
+                  width: 'w-[5%]',
+                  color: 'bg-terracotta',
+                },
+              ].map((bar) => (
+                <div key={bar.label}>
+                  <div className="flex items-center justify-between text-xs sm:text-sm font-bold text-text-primary mb-1.5">
+                    <span>{bar.label}</span>
+                    <span className="text-forest-dark">{bar.pct}</span>
+                  </div>
+                  <div className="h-3 w-full rounded-full bg-cream-dark overflow-hidden">
+                    <div className={`h-full rounded-full ${bar.color} ${bar.width}`} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Upcoming 2026-2027 Goals */}
+          <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              { target: '10,000+', title: 'Students Empowered', desc: 'Expanding free slum schooling and digital literacy centers across NCR.' },
+              { target: '2,00,000+', title: 'Sanitary Pads Shared', desc: 'Doubling menstrual health camps and women’s tailoring hubs.' },
+              { target: '250+', title: 'Solar & Green Schools', desc: 'Scaling clean energy and rainwater harvesting in underserved schools.' },
+            ].map((goal) => (
+              <div key={goal.title} className="rounded-2xl bg-[#0B1E15] text-white p-6">
+                <span className="text-xs font-bold uppercase tracking-widest text-mustard">
+                  2026–2027 Goal
+                </span>
+                <p className="font-heading text-3xl font-extrabold text-white mt-2">{goal.target}</p>
+                <p className="font-heading text-base font-bold text-mustard-light mt-0.5">{goal.title}</p>
+                <p className="text-xs text-white/75 mt-2 leading-relaxed">{goal.desc}</p>
+              </div>
+            ))}
+          </div>
+
           <div className="mt-14 rounded-3xl bg-soft-green border border-muted-green p-8 text-center">
             <h2 className="font-heading text-xl sm:text-2xl font-bold text-text-primary">
               University &amp; Youth Partnerships

@@ -196,6 +196,64 @@ export default function VolunteerPage() {
           </div>
         </div>
       </section>
+
+      {/* Why Volunteer With Nttrust */}
+      <section className="bg-cream py-14 sm:py-18 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              Member &amp; Intern Benefits
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+              Why Volunteer With Nttrust?
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              { title: 'Build Leadership Skills', desc: 'Take responsibility and lead real grassroots social projects.' },
+              { title: 'Learn & Grow', desc: 'Develop practical communication and teamwork skills on the ground.' },
+              { title: 'Official Certification', desc: 'Receive verified certificates and Letters of Recommendation.' },
+              { title: 'Nttrust Welcome Kit', desc: 'Eligible registered participants receive our official volunteer kit.' },
+            ].map((b) => (
+              <div key={b.title} className="rounded-2xl bg-white p-6 border border-border">
+                <h3 className="font-heading text-base font-bold text-forest-dark mb-2">{b.title}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">{b.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Field Drive Schedule */}
+      <section className="bg-soft-green border-t border-muted-green py-12 sm:py-16">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="rounded-2xl bg-white p-6 border border-muted-green">
+            <span className="text-xs font-bold uppercase tracking-wider text-forest">
+              Weekday Programs (Mon – Fri)
+            </span>
+            <h3 className="font-heading text-xl font-bold text-text-primary mt-1 mb-2">
+              Learning Centers &amp; Vocational Hubs
+            </h3>
+            <p className="text-sm text-text-secondary">
+              Teach foundational literacy, digital skills, or assist in women’s tailoring workshops
+              across our Ghaziabad &amp; NCR hubs.
+            </p>
+          </div>
+          <div className="rounded-2xl bg-white p-6 border border-muted-green">
+            <span className="text-xs font-bold uppercase tracking-wider text-terracotta">
+              Weekend Drives (Sat – Sun)
+            </span>
+            <h3 className="font-heading text-xl font-bold text-text-primary mt-1 mb-2">
+              Food Security, Health Camps &amp; Green Warriors
+            </h3>
+            <p className="text-sm text-text-secondary">
+              Join our weekend teams for nutritious meal distribution, menstrual health awareness
+              camps, and sapling plantation drives.
+            </p>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }

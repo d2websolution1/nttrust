@@ -185,6 +185,61 @@ export default function DonatePage() {
             </div>
           </div>
 
+          {/* What Your Donation Provides */}
+          <div className="mt-16 pt-12 border-t border-border">
+            <div className="max-w-2xl mb-8">
+              <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+                Direct Impact
+              </span>
+              <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+                What Your Contribution Provides
+              </h2>
+            </div>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[
+                { amt: '₹500', title: 'Hygiene & Nutrition Kit', desc: 'Supports sanitary pad kits and essential nutrition for 5 beneficiaries.' },
+                { amt: '₹1,100', title: 'Annual School Kit', desc: 'Provides notebooks, textbooks, stationery, and a school bag for 1 child.' },
+                { amt: '₹2,500', title: '50 Nutritious Meals', desc: 'Funds a community meal drive serving hot food to 50 children & elders.' },
+                { amt: '₹5,000', title: 'Health Camp Sponsor', desc: 'Helps organize a neighborhood medical & menstrual hygiene camp.' },
+              ].map((tier) => (
+                <div key={tier.amt} className="rounded-2xl bg-soft-green p-6 border border-muted-green">
+                  <p className="font-heading text-2xl font-extrabold text-forest-dark">{tier.amt}</p>
+                  <h3 className="font-heading text-base font-bold text-text-primary mt-1 mb-2">
+                    {tier.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-text-secondary leading-relaxed">
+                    {tier.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* 3-Step 80G Receipt Process */}
+          <div className="mt-14 rounded-3xl bg-cream p-7 sm:p-10 border border-border">
+            <h2 className="font-heading text-xl sm:text-2xl font-extrabold text-text-primary mb-6">
+              How to Claim Your 80G Tax Exemption Receipt
+            </h2>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+              {[
+                { step: 'Step 01', title: 'Make Your Contribution', desc: 'Donate via UPI or NEFT/IMPS using the official trust account details above.' },
+                { step: 'Step 02', title: 'Share Transaction Proof', desc: 'Email your UTR/screenshot along with your PAN & name to htstrust@gmail.com.' },
+                { step: 'Step 03', title: 'Receive 80G Certificate', desc: 'Our admin team issues your verified 80G tax-exemption receipt promptly.' },
+              ].map((s) => (
+                <div key={s.step} className="rounded-2xl bg-white p-5 border border-border">
+                  <span className="text-xs font-bold uppercase tracking-wider text-terracotta">
+                    {s.step}
+                  </span>
+                  <h3 className="font-heading text-base font-bold text-text-primary mt-1 mb-1.5">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-text-secondary">{s.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Material Donations */}
           <div className="mt-16">
             <div className="flex items-center gap-2 text-forest font-bold text-xs uppercase tracking-widest mb-2">

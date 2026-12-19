@@ -55,6 +55,93 @@ export default function AboutPage() {
         </div>
       </section>
 
+      {/* Core Values */}
+      <section className="bg-soft-green border-t border-muted-green py-14 sm:py-18">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-2xl mx-auto mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest-dark block mb-2">
+              Our Guiding Principles
+            </span>
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-text-primary">
+              Core Values That Drive Every Action
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                title: 'Dignity First',
+                desc: 'Every child, woman, and family is served with unconditional respect and empathy.',
+              },
+              {
+                title: '100% Transparency',
+                desc: '12A, 80G, and CSR-1 compliant operations with clear field accountability.',
+              },
+              {
+                title: 'Youth Empowerment',
+                desc: 'Mobilizing college interns and local volunteers as active agents of change.',
+              },
+              {
+                title: 'Sustainable Impact',
+                desc: 'Building long-term skills, solar schools, and self-reliant communities.',
+              },
+            ].map((val) => (
+              <div key={val.title} className="rounded-2xl bg-white p-6 border border-muted-green shadow-2xs">
+                <h3 className="font-heading text-lg font-bold text-forest-dark mb-2">{val.title}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">{val.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Milestones Timeline */}
+      <section className="bg-white py-14 sm:py-18 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl mb-10">
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              2020 – Present
+            </span>
+            <h2 className="font-heading text-2xl sm:text-4xl font-extrabold text-text-primary">
+              Our Growth &amp; Key Milestones
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
+            {[
+              {
+                year: '2020',
+                title: 'Foundation & Relief',
+                desc: 'Started grassroots pandemic relief, ration distribution, and community aid in Ghaziabad.',
+              },
+              {
+                year: '2021–22',
+                title: 'Education & Health',
+                desc: 'Launched free slum schooling, menstrual health camps, and received humanitarian honors.',
+              },
+              {
+                year: '2023–24',
+                title: 'Scale & Green Action',
+                desc: 'Expanded to 200+ smart classrooms, solar-powered schools, and rainwater harvesting.',
+              },
+              {
+                year: '2025–26',
+                title: '5,000+ Lives Empowered',
+                desc: '1,00,000+ sanitary pads distributed and active partnerships with 5+ NCR colleges.',
+              },
+            ].map((m) => (
+              <div key={m.year} className="rounded-2xl bg-cream p-6 border border-border">
+                <span className="inline-block rounded-full bg-forest px-3 py-1 text-xs font-bold text-white mb-3">
+                  {m.year}
+                </span>
+                <h3 className="font-heading text-lg font-bold text-text-primary mb-2">{m.title}</h3>
+                <p className="text-sm text-text-secondary leading-relaxed">{m.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Registrations & Certifications */}
       <section id="certifications" className="bg-cream py-14 sm:py-20 border-t border-border">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

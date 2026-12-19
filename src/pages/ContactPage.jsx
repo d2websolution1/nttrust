@@ -145,6 +145,62 @@ export default function ContactPage() {
           </div>
         </div>
       </section>
+
+      {/* Department Directory + Outreach Hours */}
+      <section className="bg-cream py-14 sm:py-18 border-t border-border">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-widest text-forest block mb-2">
+              Direct Desks
+            </span>
+            <h2 className="font-heading text-2xl sm:text-3xl font-extrabold text-text-primary">
+              Reach the Right Team Faster
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
+            {[
+              {
+                title: 'Donations & 80G Receipts',
+                desc: 'For UPI/bank confirmation, 80G tax certificates, and in-kind material drop-offs.',
+                contact: ORG_INFO.email,
+              },
+              {
+                title: 'Volunteer & Internship Desk',
+                desc: 'For college internships, welcome kits, and weekend field drive scheduling.',
+                contact: ORG_INFO.phonePrimary,
+              },
+              {
+                title: 'CSR & Institutional Partnerships',
+                desc: 'For corporate social responsibility collaborations in education & green projects.',
+                contact: ORG_INFO.phoneAlternate,
+              },
+            ].map((desk) => (
+              <div key={desk.title} className="rounded-2xl bg-white p-6 border border-border">
+                <h3 className="font-heading text-lg font-bold text-text-primary mb-2">
+                  {desk.title}
+                </h3>
+                <p className="text-sm text-text-secondary mb-3 leading-relaxed">{desk.desc}</p>
+                <p className="text-xs font-bold text-forest-dark">{desk.contact}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="rounded-3xl bg-soft-green border border-muted-green p-7 sm:p-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-heading text-xl font-bold text-text-primary">
+                Office &amp; Field Outreach Hours
+              </h3>
+              <p className="text-sm text-text-secondary mt-1">
+                Monday – Saturday: 9:30 AM to 6:30 PM • Sunday: Scheduled Community &amp; Food Drives
+              </p>
+            </div>
+            <span className="rounded-full bg-white px-4 py-2 text-xs font-bold text-forest-dark border border-muted-green shrink-0">
+              Ghaziabad &amp; Delhi NCR
+            </span>
+          </div>
+        </div>
+      </section>
     </main>
   );
 }
